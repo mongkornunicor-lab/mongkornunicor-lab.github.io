@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Super Python Bros. — Mongkorn</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../css/style.css" />
+<style>
+  .detail-hero{
+    padding: 160px 0 60px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .detail-back{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--white-mute);
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 26px;
+    transition: color .2s;
+  }
+  .detail-back:hover{ color: var(--white); }
+  .detail-title{
+    font-size: clamp(32px, 5vw, 56px);
+    margin-bottom: 16px;
+  }
+  .detail-sub{
+    color: var(--white-mute);
+    max-width: 640px;
+    font-size: 16px;
+    margin-bottom: 26px;
+  }
+  .detail-tags{
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0 0 30px;
+  }
+  .detail-tags li{
+    font-size: 12px;
+    color: var(--white-dim);
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  .detail-section{ padding: 70px 0; border-bottom: 1px solid var(--line-soft); }
+  .controls-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-top: 30px;
+  }
+  .control-card{
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    text-align: center;
+    transition: border-color .3s, transform .3s var(--ease);
+  }
+  .control-card:hover{ border-color: var(--white-mute); transform: translateY(-3px); }
+  .control-key{
+    display: inline-block;
+    min-width: 34px;
+    padding: 6px 10px;
+    border: 1px solid var(--white-mute);
+    border-radius: 6px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .control-label{ font-size: 13px; color: var(--white-mute); }
+
+  .code-panel{
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #0a0a0a;
+    overflow: hidden;
+  }
+  .code-panel-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--white-mute);
+  }
+  .code-dots{ display: flex; gap: 6px; }
+  .code-dots span{ width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .code-panel pre{
+    margin: 0;
+    padding: 22px;
+    max-height: 480px;
+    overflow: auto;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--white-dim);
+    white-space: pre;
+  }
+  .code-panel code{ color: var(--white-dim); }
+  .code-loading{ color: var(--white-mute); font-size: 13px; padding: 22px; }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<main>
+  <section class="detail-hero">
+    <div class="container">
+      <a href="../index.html#projects" class="detail-back reveal is-visible">&larr; Back to Portfolio</a>
+      <p class="section-tag reveal is-visible">Pygame · Python</p>
+      <h1 class="detail-title reveal is-visible">Super Python Bros.</h1>
+      <p class="detail-sub reveal is-visible">
+        A Mario-inspired 2D platformer built entirely from scratch in Python
+        with Pygame — no game engine, no external assets. Tiles, physics,
+        enemies, camera scrolling, and sound are all procedurally generated
+        in a single file.
+      </p>
+      <ul class="detail-tags reveal is-visible">
+        <li>Python</li>
+        <li>Pygame</li>
+        <li>Tile-based Levels</li>
+        <li>Camera &amp; Physics</li>
+        <li>Procedural Audio</li>
+      </ul>
+      <div class="hero-actions">
+        <a href="../assets/projects/super-python-bros/main.py" class="btn btn-primary" download>Download main.py</a>
+        <a href="https://github.com/mongkornunicor-lab" target="_blank" rel="noopener" class="btn btn-ghost">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section">
+    <div class="container">
+      <p class="section-tag reveal" data-reveal>How to Play</p>
+      <h2 class="section-title reveal" data-reveal>Run It Locally</h2>
+      <p class="about-text reveal" data-reveal>
+        Requires Python 3 and Pygame (<code>pip install pygame</code>).
+        Then simply run:
+      </p>
+      <div class="code-panel reveal" data-reveal style="margin-top: 18px;">
+        <div class="code-panel-head">
+          <span class="code-dots"><span></span><span></span><span></span></span>
+          <span>terminal</span>
+        </div>
+        <pre><code>python main.py</code></pre>
+      </div>
+
+      <div class="controls-grid reveal" data-reveal>
+        <div class="control-card">
+          <div class="control-key">W</div>
+          <div class="control-label">Jump</div>
+        </div>
+        <div class="control-card">
+          <div class="control-key">A</div>
+          <div class="control-label">Move Left</div>
+        </div>
+        <div class="control-card">
+          <div class="control-key">D</div>
+          <div class="control-label">Move Right</div>
+        </div>
+        <div class="control-card">
+          <div class="control-key">S</div>
+          <div class="control-label">Crouch</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section" style="border-bottom:none;">
+    <div class="container">
+      <p class="section-tag reveal" data-reveal>Source</p>
+      <h2 class="section-title reveal" data-reveal>Code Preview</h2>
+      <div class="code-panel reveal" data-reveal>
+        <div class="code-panel-head">
+          <span class="code-dots"><span></span><span></span><span></span></span>
+          <span>main.py</span>
+        </div>
+        <pre id="code-output"><code class="code-loading">Loading source…</code></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>&copy; <span id="year"></span> Mongkorn. Built with HTML, CSS &amp; JavaScript.</span>
+    <a href="../index.html#home" class="back-to-top">Back to portfolio ↑</a>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  fetch('../assets/projects/super-python-bros/main.py')
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(text => {
+      const el = document.getElementById('code-output');
+      const code = document.createElement('code');
+      code.textContent = text.slice(0, 20000) + (text.length > 20000 ? '\n\n… (truncated — download the file to see the rest)' : '');
+      el.innerHTML = '';
+      el.appendChild(code);
+    })
+    .catch(() => {
+      document.getElementById('code-output').innerHTML =
+        '<code>Could not load preview. Use the "Download main.py" button above.</code>';
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mongkorn — Portfolio</title>
+<meta name="description" content="Mongkorn's portfolio — game & web developer building playful interactive experiences." />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div class="cursor-dot" id="cursor-dot"></div>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="#home" class="logo">MONGKORN<span class="logo-dot">.</span></a>
+
+    <nav class="nav" id="nav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+
+      <div class="avatar-wrap reveal" data-reveal>
+        <svg class="avatar" viewBox="0 0 200 200" width="180" height="180" aria-label="Mongkorn avatar">
+          <circle class="avatar-ring" cx="100" cy="100" r="92"></circle>
+          <circle class="avatar-ring avatar-ring-dashed" cx="100" cy="100" r="104"></circle>
+          <circle cx="100" cy="100" r="80" fill="url(#avatarGradient)"></circle>
+          <defs>
+            <linearGradient id="avatarGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1a1a1a"/>
+              <stop offset="1" stop-color="#000"/>
+            </linearGradient>
+          </defs>
+          <g class="avatar-bob">
+            <text x="100" y="128" text-anchor="middle" class="avatar-initial">M</text>
+          </g>
+        </svg>
+        <span class="avatar-status" title="Available for work"></span>
+      </div>
+
+      <p class="eyebrow reveal" data-reveal>Hello, I'm</p>
+      <h1 class="hero-name reveal" data-reveal>Mongkorn</h1>
+
+      <p class="hero-role reveal" data-reveal>
+        <span id="typed-text"></span><span class="cursor-blink">|</span>
+      </p>
+
+      <p class="hero-desc reveal" data-reveal>
+        I build small worlds out of code — from pixel-physics platformers
+        to browser-based arcade games. Monochrome by taste, playful by nature.
+      </p>
+
+      <div class="hero-actions reveal" data-reveal>
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-cue" aria-label="Scroll down">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="about" id="about">
+    <div class="container">
+      <p class="section-tag reveal" data-reveal>01 — About</p>
+      <h2 class="section-title reveal" data-reveal>Who I am</h2>
+
+      <div class="about-grid">
+        <p class="about-text reveal" data-reveal>
+          I'm Mongkorn, a developer who enjoys turning logic into things you can
+          actually play with. My work leans on games as a way to learn systems
+          thinking — physics, state machines, rendering loops — and I bring that
+          same craftsmanship to everyday web interfaces. I like clean, high-contrast
+          design almost as much as I like a satisfying jump mechanic.
+        </p>
+
+        <div class="stats reveal" data-reveal>
+          <div class="stat">
+            <span class="stat-num" data-count="2">0</span>
+            <span class="stat-label">Featured Projects</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-count="2">0</span>
+            <span class="stat-label">Languages Used</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-count="100" data-suffix="%">0</span>
+            <span class="stat-label">Built From Scratch</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <p class="section-tag reveal" data-reveal>02 — Work</p>
+      <h2 class="section-title reveal" data-reveal>Featured Projects</h2>
+
+      <div class="project-grid">
+
+        <!-- Project 1: Super Python Bros -->
+        <article class="project-card reveal" data-reveal data-tilt>
+          <div class="project-cover">
+            <svg viewBox="0 0 400 240" class="cover-art cover-platformer" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="240" class="cover-bg"/>
+              <g class="cover-clouds">
+                <rect x="30" y="34" width="34" height="10"/>
+                <rect x="40" y="24" width="16" height="10"/>
+                <rect x="300" y="54" width="34" height="10"/>
+                <rect x="310" y="44" width="16" height="10"/>
+              </g>
+              <rect x="0" y="190" width="400" height="50" class="cover-ground"/>
+              <rect x="0" y="190" width="400" height="8" class="cover-ground-top"/>
+              <!-- pipe -->
+              <rect x="330" y="150" width="46" height="40" class="cover-pipe"/>
+              <rect x="324" y="140" width="58" height="16" class="cover-pipe"/>
+              <!-- blocks -->
+              <g class="cover-blocks">
+                <rect x="120" y="120" width="26" height="26"/>
+                <rect x="150" y="120" width="26" height="26"/>
+                <rect x="180" y="120" width="26" height="26"/>
+                <rect x="150" y="90" width="26" height="26" class="cover-block-q"/>
+              </g>
+              <!-- player -->
+              <g class="cover-player">
+                <rect x="60" y="160" width="18" height="22"/>
+                <rect x="58" y="150" width="22" height="14"/>
+              </g>
+              <!-- enemy -->
+              <g class="cover-enemy">
+                <rect x="250" y="168" width="20" height="14" rx="4"/>
+              </g>
+            </svg>
+            <div class="cover-overlay">
+              <span class="cover-tag">Pygame · Python</span>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <h3>Super Python Bros.</h3>
+            <p>
+              A Mario-inspired 2D platformer built from scratch in Pygame —
+              tile-based levels, camera scrolling, enemy AI, coin/brick physics,
+              procedurally generated audio, and a full HUD, all in pure Python.
+            </p>
+            <ul class="project-tags">
+              <li>Python</li>
+              <li>Pygame</li>
+              <li>Game Physics</li>
+              <li>Procedural Audio</li>
+            </ul>
+            <div class="project-links">
+              <a href="projects/super-python-bros.html" class="btn btn-small btn-primary">View Project</a>
+              <a href="assets/projects/super-python-bros/main.py" class="btn btn-small btn-ghost" download>Download Source</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Flappy Bird -->
+        <article class="project-card reveal" data-reveal data-tilt>
+          <div class="project-cover">
+            <svg viewBox="0 0 400 240" class="cover-art cover-flappy" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="240" class="cover-bg"/>
+              <g class="cover-clouds">
+                <rect x="260" y="40" width="34" height="10"/>
+                <rect x="270" y="30" width="16" height="10"/>
+                <rect x="60" y="70" width="34" height="10"/>
+                <rect x="70" y="60" width="16" height="10"/>
+              </g>
+              <!-- pipes -->
+              <g class="cover-fpipe">
+                <rect x="140" y="0" width="46" height="80"/>
+                <rect x="134" y="70" width="58" height="16"/>
+              </g>
+              <g class="cover-fpipe">
+                <rect x="140" y="150" width="46" height="90"/>
+                <rect x="134" y="150" width="58" height="16"/>
+              </g>
+              <rect x="0" y="200" width="400" height="40" class="cover-ground"/>
+              <rect x="0" y="200" width="400" height="8" class="cover-ground-top"/>
+              <!-- bird -->
+              <g class="cover-bird">
+                <ellipse cx="90" cy="110" rx="16" ry="12"/>
+                <polygon points="104,108 116,112 104,116"/>
+                <circle cx="95" cy="106" r="2.4" class="cover-bird-eye"/>
+              </g>
+            </svg>
+            <div class="cover-overlay">
+              <span class="cover-tag">JavaScript · Canvas API</span>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <h3>Flappy Bird</h3>
+            <p>
+              A faithful, single-file recreation of Flappy Bird using vanilla
+              JavaScript and the Canvas API — custom physics, procedurally
+              drawn sprites, parallax clouds, and a full menu / game-over flow.
+            </p>
+            <ul class="project-tags">
+              <li>JavaScript</li>
+              <li>Canvas API</li>
+              <li>Game Loop</li>
+              <li>No Dependencies</li>
+            </ul>
+            <div class="project-links">
+              <a href="projects/flappy-bird.html" class="btn btn-small btn-primary">Play Demo</a>
+              <a href="projects/flappy-bird.html" class="btn btn-small btn-ghost">View Code</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section class="skills" id="skills">
+    <div class="container">
+      <p class="section-tag reveal" data-reveal>03 — Toolbox</p>
+      <h2 class="section-title reveal" data-reveal>Skills &amp; Tools</h2>
+
+      <div class="skill-list">
+        <div class="skill reveal" data-reveal>
+          <div class="skill-head"><span>Python</span><span>90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill reveal" data-reveal>
+          <div class="skill-head"><span>JavaScript</span><span>85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill reveal" data-reveal>
+          <div class="skill-head"><span>Pygame</span><span>88%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill reveal" data-reveal>
+          <div class="skill-head"><span>HTML &amp; CSS</span><span>85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill reveal" data-reveal>
+          <div class="skill-head"><span>Canvas / Game Loops</span><span>82%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+        </div>
+        <div class="skill reveal" data-reveal>
+          <div class="skill-head"><span>Git &amp; GitHub</span><span>80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <p class="section-tag reveal" data-reveal>04 — Contact</p>
+      <h2 class="section-title reveal" data-reveal>Let's build something</h2>
+      <p class="contact-desc reveal" data-reveal>
+        Have a project, a game idea, or just want to talk pixel physics?
+        My inbox is open.
+      </p>
+
+      <div class="contact-grid reveal" data-reveal>
+        <a class="contact-link" href="mailto:mongkorn.unicor@gmail.com">
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-value">mongkorn.unicor@gmail.com</span>
+        </a>
+        <a class="contact-link" href="https://github.com/mongkornunicor-lab" target="_blank" rel="noopener">
+          <span class="contact-link-label">GitHub</span>
+          <span class="contact-link-value">@mongkornunicor-lab</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>&copy; <span id="year"></span> Mongkorn. Built with HTML, CSS &amp; JavaScript.</span>
+    <a href="#home" class="back-to-top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
